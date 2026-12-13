@@ -67,8 +67,13 @@ header[data-testid="stHeader"] { background: transparent; }
 }
 
 [data-testid="stSidebar"] {
-    background: rgba(255, 255, 255, 0.02);
+    background: #0d1222 !important;
     border-right: 1px solid var(--border);
+    box-shadow: 8px 0 40px rgba(0, 0, 0, 0.5);
+}
+[data-testid="stSidebar"] > div:first-child,
+[data-testid="stSidebarContent"] {
+    background: #0d1222 !important;
 }
 
 .block-container { padding-top: 2rem; padding-bottom: 4rem; max-width: 1280px; }
@@ -184,22 +189,49 @@ header[data-testid="stHeader"] { background: transparent; }
 }
 .letter-paper p { margin: 0 0 1.15rem 0; color: #1f2430; }
 
-/* Inputs */
+/* Inputs: solid dark fill so text is visible in any theme */
 .stTextArea textarea, .stTextInput input {
-    background: rgba(255, 255, 255, 0.03) !important;
+    background: #141b2e !important;
+    color: #e8ecf5 !important;
+    -webkit-text-fill-color: #e8ecf5 !important;
     border: 1px solid var(--border) !important;
     border-radius: 16px !important;
-    color: var(--text) !important;
     font-size: 0.97rem !important;
+}
+.stTextArea textarea::placeholder, .stTextInput input::placeholder {
+    color: #7d88a6 !important;
+    opacity: 1 !important;
 }
 .stTextArea textarea:focus, .stTextInput input:focus {
     border-color: rgba(124, 92, 255, 0.7) !important;
     box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.18) !important;
 }
+
+/* File uploader drop zone */
 [data-testid="stFileUploader"] section {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px dashed rgba(124, 92, 255, 0.55);
-    border-radius: 18px;
+    background: #141b2e !important;
+    border: 1px dashed rgba(124, 92, 255, 0.55) !important;
+    border-radius: 18px !important;
+}
+[data-testid="stFileUploader"] section * {
+    color: #e8ecf5 !important;
+}
+
+/* Upload button: white with black text */
+[data-testid="stFileUploader"] section button,
+[data-testid="stFileUploader"] button {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+}
+[data-testid="stFileUploader"] section button *,
+[data-testid="stFileUploader"] button * {
+    color: #000000 !important;
+}
+[data-testid="stFileUploader"] button:hover {
+    background: #e5e7eb !important;
 }
 
 /* Tabs */
@@ -239,6 +271,7 @@ header[data-testid="stHeader"] { background: transparent; }
     [data-testid="stSidebar"] {
         width: 80vw !important;
         min-width: 0 !important;
+        z-index: 999991 !important;
     }
     .block-container {
         padding-left: 0.9rem;
