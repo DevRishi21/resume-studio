@@ -21,7 +21,7 @@ st.set_page_config(
     page_title="Resume Studio",
     page_icon=FAVICON_PATH,
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
@@ -233,6 +233,21 @@ header[data-testid="stHeader"] { background: transparent; }
     .stat-grid { grid-template-columns: repeat(2, 1fr); }
     .hero h1 { font-size: 2.3rem; }
     .letter-paper { padding: 1.8rem; }
+}
+
+@media (max-width: 768px) {
+    [data-testid="stSidebar"] {
+        width: 80vw !important;
+        min-width: 0 !important;
+    }
+    .block-container {
+        padding-left: 0.9rem;
+        padding-right: 0.9rem;
+        padding-top: 1.2rem;
+    }
+    .hero { padding: 1.6rem 1.2rem 1.4rem; border-radius: 22px; }
+    .hero h1 { font-size: 2.1rem; }
+    .letter-paper { padding: 1.4rem; font-size: 1rem; }
 }
 </style>
 """
